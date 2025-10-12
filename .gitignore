@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# User data (should not be version controlled)
+data/todos.json
+data/todos.ics
+
+# System files
+.DS_Store
+Thumbs.db
+*.log
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+.cache/

@@ -1,0 +1,33 @@
+{
+	"name": "mmm-simpletodo",
+	"version": "1.0.0",
+	"description": "Interactive todo list manager for MagicMirror with multiple queues and calendar integration",
+	"main": "MMM-SimpleTodo.js",
+	"scripts": {
+		"test": "echo \"No tests specified\" && exit 0"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/YOUR_USERNAME/MMM-SimpleTodo.git"
+	},
+	"keywords": [
+		"MagicMirror",
+		"MMM",
+		"module",
+		"todo",
+		"task",
+		"checklist",
+		"calendar",
+		"ics"
+	],
+	"author": "Your Name",
+	"license": "MIT",
+	"bugs": {
+		"url": "https://github.com/YOUR_USERNAME/MMM-SimpleTodo/issues"
+	},
+	"homepage": "https://github.com/YOUR_USERNAME/MMM-SimpleTodo#readme",
+	"dependencies": {
+		"ics": "^3.8.1",
+		"uuid": "^11.0.3"
+	}
+}
