@@ -24,7 +24,7 @@ Navigate to your MagicMirror's `modules` directory:
 
 ```bash
 cd ~/MagicMirror/modules
-git clone https://github.com/YOUR_USERNAME/MMM-SimpleTodo.git
+git clone https://github.com/hainingpan/MMM-SimpleTodo.git
 ```
 
 ### Step 2: Install Dependencies
@@ -257,7 +257,7 @@ MIT License - see [LICENSE](LICENSE) file for details
 ## Support
 
 For issues, feature requests, or questions:
-- Open an issue on [GitHub](https://github.com/YOUR_USERNAME/MMM-SimpleTodo/issues)
+- Open an issue on [GitHub](https://github.com/hainingpan/MMM-SimpleTodo/issues)
 - Check existing issues for solutions
 - Provide MagicMirror version and error logs when reporting bugs
 

@@ -125,13 +125,13 @@ const advancedConfig = {
  *   file:///home/pi/MagicMirror/modules/MMM-SimpleTodo/data/todos.ics
  *
  * Linux (custom user):
- *   file:///home/YOUR_USERNAME/MagicMirror/modules/MMM-SimpleTodo/data/todos.ics
+ *   file:///home/hainingpan/MagicMirror/modules/MMM-SimpleTodo/data/todos.ics
  *
  * macOS:
- *   file:///Users/YOUR_USERNAME/MagicMirror/modules/MMM-SimpleTodo/data/todos.ics
+ *   file:///Users/hainingpan/MagicMirror/modules/MMM-SimpleTodo/data/todos.ics
  *
  * Windows (using WSL):
- *   file:///mnt/c/Users/YOUR_USERNAME/MagicMirror/modules/MMM-SimpleTodo/data/todos.ics
+ *   file:///mnt/c/Users/hainingpan/MagicMirror/modules/MMM-SimpleTodo/data/todos.ics
  */
 
 /**

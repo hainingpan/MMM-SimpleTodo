@@ -92,6 +92,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Links
 
-- [GitHub Repository](https://github.com/YOUR_USERNAME/MMM-SimpleTodo)
-- [Issue Tracker](https://github.com/YOUR_USERNAME/MMM-SimpleTodo/issues)
+- [GitHub Repository](https://github.com/hainingpan/MMM-SimpleTodo)
+- [Issue Tracker](https://github.com/hainingpan/MMM-SimpleTodo/issues)
 - [MagicMirror² Documentation](https://docs.magicmirror.builders/)
