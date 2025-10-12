@@ -25,6 +25,30 @@ module.exports = NodeHelper.create({
 	},
 
 	/**
+	 * Set up Express app to serve the ICS file
+	 * @param {object} app Express app
+	 */
+	setExpressApp (app) {
+		const self = this;
+
+		// Serve the ICS file at /MMM-SimpleTodo/data/todos.ics
+		app.get("/MMM-SimpleTodo/data/todos.ics", async (req, res) => {
+			try {
+				const icsContent = await fs.readFile(self.icsFilePath, "utf8");
+				res.setHeader("Content-Type", "text/calendar; charset=utf-8");
+				res.setHeader("Content-Disposition", "inline; filename=todos.ics");
+				res.send(icsContent);
+				Log.log(`${self.name}: Served ICS file`);
+			} catch (error) {
+				Log.error(`${self.name}: Error serving ICS file:`, error);
+				res.status(404).send("ICS file not found");
+			}
+		});
+
+		Log.log(`${this.name}: Express route registered for ICS file`);
+	},
+
+	/**
 	 * Handle socket notifications from frontend
 	 * @param {string} notification Notification identifier
 	 * @param {object} payload Notification payload
