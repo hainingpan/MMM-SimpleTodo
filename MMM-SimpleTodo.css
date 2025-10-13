@@ -171,18 +171,98 @@
 }
 
 /* Responsive adjustments */
-@media (max-width: 768px) {
+
+/* Tablets and iPad (768px - 1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
 	.simpletodo-wrapper {
-		min-width: 200px;
+		min-width: 220px;
+		max-width: 320px;
+		padding: 12px;
+		margin: 8px 0;
+	}
+
+	.simpletodo-header {
+		font-size: 1.1em;
+		margin-bottom: 12px;
+		padding-bottom: 8px;
+	}
+
+	.simpletodo-text {
+		font-size: 0.95em;
+	}
+
+	.simpletodo-item {
+		padding: 8px;
+		margin-bottom: 6px;
+	}
+
+	.simpletodo-add-btn {
+		padding: 8px;
+		font-size: 0.9em;
+	}
+
+	.simpletodo-items {
+		max-height: 400px;
+	}
+
+	.simpletodo-deadline {
+		font-size: 0.75em;
+	}
+}
+
+/* Mobile and small tablets (less than 768px) */
+@media (max-width: 767px) {
+	.simpletodo-wrapper {
+		min-width: 180px;
 		max-width: 100%;
+		padding: 10px;
+		margin: 6px 0;
 	}
 
 	.simpletodo-header {
 		font-size: 1em;
+		margin-bottom: 10px;
+		padding-bottom: 6px;
 	}
 
 	.simpletodo-text {
-		font-size: 0.9em;
+		font-size: 0.85em;
+	}
+
+	.simpletodo-item {
+		padding: 6px;
+		margin-bottom: 5px;
+	}
+
+	.simpletodo-add-btn {
+		padding: 6px;
+		font-size: 0.85em;
+	}
+
+	.simpletodo-add-btn i {
+		margin-right: 6px;
+	}
+
+	.simpletodo-items {
+		max-height: 300px;
+	}
+
+	.simpletodo-deadline {
+		font-size: 0.7em;
+	}
+
+	.simpletodo-checkbox {
+		width: 20px;
+		height: 20px;
+		margin-right: 8px;
+		font-size: 1em;
+	}
+
+	.simpletodo-edit-btn,
+	.simpletodo-delete-btn {
+		width: 20px;
+		height: 20px;
+		margin-left: 6px;
 	}
 }
 
