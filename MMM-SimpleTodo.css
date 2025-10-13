@@ -1,283 +1,229 @@
 /**
  * MMM-SimpleTodo Styling
- * Creates a "sticker" appearance for todo queues
+ * Minimal card layout with compact spacing.
  */
 
 .simpletodo-wrapper {
-	background: rgba(255, 255, 255, 0.1);
-	border-radius: 10px;
-	padding: 15px;
-	margin: 10px 0;
-	min-width: 250px;
-	max-width: 400px;
-	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-	backdrop-filter: blur(10px);
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 10px 12px;
+	min-width: 230px;
+	max-width: 300px;
+	background: rgba(18, 18, 18, 0.82);
+	border: 1px solid rgba(255, 255, 255, 0.06);
+	border-radius: 8px;
+	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
 }
 
 .simpletodo-header {
-	font-size: 1.2em;
-	font-weight: bold;
-	margin-bottom: 15px;
-	padding-bottom: 10px;
-	border-bottom: 2px solid rgba(255, 255, 255, 0.3);
-	color: #fff;
-	text-align: center;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding-bottom: 4px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.simpletodo-title {
+	flex: 1;
+	font-size: 0.95rem;
+	font-weight: 500;
+	letter-spacing: 0.02em;
+	color: #f1f1f1;
+}
+
+.simpletodo-add-inline {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	font-size: 0.75rem;
+	color: #4ecdc4;
+	background: transparent;
+	border: 1px solid transparent;
+	border-radius: 50%;
+	cursor: pointer;
+	transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.simpletodo-add-inline:hover {
+	color: #89f5ee;
+	border-color: rgba(143, 247, 239, 0.35);
+	background: rgba(143, 247, 239, 0.12);
+}
+
+.simpletodo-rename-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	font-size: 0.75rem;
+	color: rgba(241, 241, 241, 0.5);
+	background: transparent;
+	border: 1px solid transparent;
+	border-radius: 50%;
+	cursor: pointer;
+	transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.simpletodo-rename-btn:hover {
+	color: #f1f1f1;
+	border-color: rgba(255, 255, 255, 0.18);
+	background: rgba(255, 255, 255, 0.06);
 }
 
 .simpletodo-items {
-	max-height: 500px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	max-height: 360px;
 	overflow-y: auto;
-	margin-bottom: 10px;
+	padding-right: 2px;
+	scrollbar-width: thin;
+	scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
 }
 
-/* Custom scrollbar */
 .simpletodo-items::-webkit-scrollbar {
 	width: 6px;
 }
 
-.simpletodo-items::-webkit-scrollbar-track {
-	background: rgba(255, 255, 255, 0.1);
-	border-radius: 3px;
-}
-
 .simpletodo-items::-webkit-scrollbar-thumb {
-	background: rgba(255, 255, 255, 0.3);
+	background: rgba(255, 255, 255, 0.2);
 	border-radius: 3px;
-}
-
-.simpletodo-items::-webkit-scrollbar-thumb:hover {
-	background: rgba(255, 255, 255, 0.5);
 }
 
 .simpletodo-empty {
+	padding: 10px 0;
 	text-align: center;
-	padding: 20px;
-	color: rgba(255, 255, 255, 0.5);
+	font-size: 0.8rem;
+	color: rgba(241, 241, 241, 0.55);
 	font-style: italic;
 }
 
 .simpletodo-item {
-	display: flex;
-	align-items: flex-start;
-	padding: 10px;
-	margin-bottom: 8px;
-	background: rgba(255, 255, 255, 0.05);
+	display: grid;
+	grid-template-columns: 18px 1fr auto;
+	gap: 5px;
+	align-items: center;
+	padding: 6px 8px;
+	border: 1px solid rgba(255, 255, 255, 0.06);
 	border-radius: 6px;
-	transition: all 0.3s ease;
-	cursor: pointer;
+	background: rgba(255, 255, 255, 0.03);
+	transition: border-color 0.2s ease, background 0.2s ease;
 }
 
 .simpletodo-item:hover {
-	background: rgba(255, 255, 255, 0.15);
-	transform: translateX(5px);
+	border-color: rgba(255, 255, 255, 0.14);
+	background: rgba(255, 255, 255, 0.06);
 }
 
 .simpletodo-item.checked {
-	opacity: 0.6;
-}
-
-.simpletodo-item.checked .simpletodo-text {
-	text-decoration: line-through;
-	color: rgba(255, 255, 255, 0.5);
+	border-style: dashed;
+	border-color: rgba(255, 255, 255, 0.24);
+	opacity: 0.7;
 }
 
 .simpletodo-checkbox {
-	flex-shrink: 0;
-	width: 24px;
-	height: 24px;
-	margin-right: 10px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 0.95rem;
+	color: #4ecdc4;
 	cursor: pointer;
-	color: #4CAF50;
-	font-size: 1.2em;
 	transition: transform 0.2s ease;
 }
 
 .simpletodo-checkbox:hover {
-	transform: scale(1.2);
+	transform: scale(1.05);
 }
 
 .simpletodo-content {
-	flex-grow: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
 	min-width: 0;
 }
 
 .simpletodo-text {
-	color: #fff;
-	word-wrap: break-word;
-	margin-bottom: 5px;
-	line-height: 1.4;
+	font-size: 0.88rem;
+	font-weight: 400;
+	color: #f1f1f1;
+	word-break: break-word;
+}
+
+.simpletodo-item.checked .simpletodo-text {
+	text-decoration: line-through;
+	color: rgba(241, 241, 241, 0.55);
 }
 
 .simpletodo-deadline {
-	font-size: 0.8em;
-	color: rgba(255, 255, 255, 0.7);
-	margin-top: 5px;
-}
-
-.simpletodo-deadline i {
-	margin-right: 5px;
+	font-size: 0.7rem;
+	color: rgba(241, 241, 241, 0.5);
+	letter-spacing: 0.04em;
+	margin-left: 4px;
 }
 
 .simpletodo-deadline.overdue {
-	color: #ff5252;
-	font-weight: bold;
+	color: #ff7b7b;
+	font-weight: 500;
+}
+
+.simpletodo-actions {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 4px;
+}
+
+.simpletodo-controls {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
 }
 
 .simpletodo-edit-btn,
 .simpletodo-delete-btn {
-	flex-shrink: 0;
-	width: 24px;
-	height: 24px;
-	margin-left: 8px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 20px;
+	font-size: 0.75rem;
+	border-radius: 3px;
 	cursor: pointer;
-	opacity: 0.5;
-	transition: opacity 0.2s ease, transform 0.2s ease;
+	opacity: 0.75;
+	transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+
+.simpletodo-edit-btn {
+	color: #47a6ff;
+}
+
+.simpletodo-delete-btn {
+	color: #f25f5c;
 }
 
 .simpletodo-edit-btn:hover,
 .simpletodo-delete-btn:hover {
 	opacity: 1;
-	transform: scale(1.1);
-}
-
-.simpletodo-edit-btn {
-	color: #2196F3;
-}
-
-.simpletodo-delete-btn {
-	color: #f44336;
+	transform: translateY(-1px);
+	background: rgba(255, 255, 255, 0.06);
 }
 
 .simpletodo-add-btn {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	padding: 10px;
-	background: rgba(76, 175, 80, 0.3);
-	border-radius: 6px;
-	cursor: pointer;
-	transition: all 0.3s ease;
-	color: #fff;
-	font-weight: bold;
-}
+	display: none;
 
-.simpletodo-add-btn:hover {
-	background: rgba(76, 175, 80, 0.5);
-	transform: scale(1.05);
-}
-
-.simpletodo-add-btn i {
-	margin-right: 8px;
-}
-
-/* Responsive adjustments */
-
-/* Tablets and iPad (768px - 1024px) */
-@media (min-width: 768px) and (max-width: 1024px) {
+@media (max-width: 1024px) {
 	.simpletodo-wrapper {
-		min-width: 220px;
-		max-width: 320px;
-		padding: 12px;
-		margin: 8px 0;
-	}
-
-	.simpletodo-header {
-		font-size: 1.1em;
-		margin-bottom: 12px;
-		padding-bottom: 8px;
-	}
-
-	.simpletodo-text {
-		font-size: 0.95em;
-	}
-
-	.simpletodo-item {
-		padding: 8px;
-		margin-bottom: 6px;
-	}
-
-	.simpletodo-add-btn {
-		padding: 8px;
-		font-size: 0.9em;
-	}
-
-	.simpletodo-items {
-		max-height: 400px;
-	}
-
-	.simpletodo-deadline {
-		font-size: 0.75em;
+		min-width: 210px;
+		padding: 9px 10px;
 	}
 }
 
-/* Mobile and small tablets (less than 768px) */
-@media (max-width: 767px) {
+@media (max-width: 768px) {
 	.simpletodo-wrapper {
-		min-width: 180px;
 		max-width: 100%;
-		padding: 10px;
-		margin: 6px 0;
 	}
-
-	.simpletodo-header {
-		font-size: 1em;
-		margin-bottom: 10px;
-		padding-bottom: 6px;
-	}
-
-	.simpletodo-text {
-		font-size: 0.85em;
-	}
-
-	.simpletodo-item {
-		padding: 6px;
-		margin-bottom: 5px;
-	}
-
-	.simpletodo-add-btn {
-		padding: 6px;
-		font-size: 0.85em;
-	}
-
-	.simpletodo-add-btn i {
-		margin-right: 6px;
-	}
-
-	.simpletodo-items {
-		max-height: 300px;
-	}
-
-	.simpletodo-deadline {
-		font-size: 0.7em;
-	}
-
-	.simpletodo-checkbox {
-		width: 20px;
-		height: 20px;
-		margin-right: 8px;
-		font-size: 1em;
-	}
-
-	.simpletodo-edit-btn,
-	.simpletodo-delete-btn {
-		width: 20px;
-		height: 20px;
-		margin-left: 6px;
-	}
-}
-
-/* Animation for new items */
-@keyframes slideIn {
-	from {
-		opacity: 0;
-		transform: translateY(-10px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
-
-.simpletodo-item {
-	animation: slideIn 0.3s ease;
 }

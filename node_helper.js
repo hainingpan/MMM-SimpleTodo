@@ -78,6 +78,10 @@ module.exports = NodeHelper.create({
 				await this.handleToggleItem(payload);
 				break;
 
+			case "RENAME_QUEUE":
+				await this.handleRenameQueue(payload);
+				break;
+
 			default:
 				break;
 			}
@@ -143,16 +147,18 @@ module.exports = NodeHelper.create({
 	 * @param {string} queueId Queue identifier
 	 * @returns {object} Queue object
 	 */
-	getOrCreateQueue (data, queueId) {
+	getOrCreateQueue (data, queueId, queueName = null) {
 		let queue = data.queues.find((q) => q.id === queueId);
 
 		if (!queue) {
 			queue = {
 				id: queueId,
-				name: queueId,
+				name: queueName || queueId,
 				items: []
 			};
 			data.queues.push(queue);
+		} else if (queueName && (!queue.name || queue.name === queue.id)) {
+			queue.name = queueName;
 		}
 
 		return queue;
@@ -164,7 +170,7 @@ module.exports = NodeHelper.create({
 	 */
 	async handleGetTodos (payload) {
 		const data = await this.readTodosData();
-		const queue = this.getOrCreateQueue(data, payload.queueId);
+		const queue = this.getOrCreateQueue(data, payload.queueId, payload.queueName);
 
 		this.sendSocketNotification("TODOS_DATA", {
 			queueId: payload.queueId,
@@ -258,6 +264,27 @@ module.exports = NodeHelper.create({
 			item.completedAt = item.checked ? new Date().toISOString() : null;
 
 			await this.writeTodosData(data);
+		}
+
+		this.sendSocketNotification("TODOS_DATA", {
+			queueId: payload.queueId,
+			data: queue
+		});
+	},
+
+	/**
+	 * Handle RENAME_QUEUE request
+	 * @param {object} payload Request payload
+	 */
+	async handleRenameQueue (payload) {
+		const data = await this.readTodosData();
+		const queue = this.getOrCreateQueue(data, payload.queueId);
+		const newName = (payload.name || "").trim();
+
+		if (newName && queue.name !== newName) {
+			queue.name = newName;
+			await this.writeTodosData(data);
+			await this.regenerateICS(data);
 		}
 
 		this.sendSocketNotification("TODOS_DATA", {

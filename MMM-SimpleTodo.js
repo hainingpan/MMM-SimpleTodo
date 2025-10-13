@@ -20,6 +20,7 @@ Module.register("MMM-SimpleTodo", {
 		animationSpeed: 300, // Animation speed for updates
 		showDeadlines: true, // Show deadline dates for items
 		allowEdit: true, // Allow editing items
+		allowRename: true, // Allow renaming the list title
 		dateFormat: "MMM D, YYYY" // Moment.js format for deadlines
 	},
 
@@ -44,18 +45,20 @@ Module.register("MMM-SimpleTodo", {
 		}
 
 		// Initialize data
-		this.queueData = { items: [] };
+		this.queueData = { items: [], name: this.config.queueName };
 		this.lastCleanupCheck = this.getLastCleanupTime();
 
 		// Request initial data from node helper
 		this.sendSocketNotification("GET_TODOS", {
-			queueId: this.config.queueId
+			queueId: this.config.queueId,
+			queueName: this.config.queueName
 		});
 
 		// Schedule periodic updates
 		setInterval(() => {
 			this.sendSocketNotification("GET_TODOS", {
-				queueId: this.config.queueId
+				queueId: this.config.queueId,
+				queueName: this.config.queueName
 			});
 		}, this.config.updateInterval);
 	},
@@ -88,7 +91,7 @@ Module.register("MMM-SimpleTodo", {
 
 		switch (notification) {
 		case "TODOS_DATA":
-			this.queueData = payload.data || { items: [] };
+			this.queueData = payload.data || { items: [], name: this.config.queueName };
 			this.updateDom(this.config.animationSpeed);
 			break;
 
@@ -112,7 +115,34 @@ Module.register("MMM-SimpleTodo", {
 		// Create header
 		const header = document.createElement("div");
 		header.className = "simpletodo-header";
-		header.innerHTML = this.config.queueName;
+
+		const addBtnInline = document.createElement("button");
+		addBtnInline.className = "simpletodo-add-inline";
+		addBtnInline.innerHTML = '<i class="fas fa-plus"></i>';
+		addBtnInline.title = "Add task";
+		addBtnInline.onclick = (e) => {
+			e.stopPropagation();
+			this.showAddForm();
+		};
+		header.appendChild(addBtnInline);
+
+		const title = document.createElement("span");
+		title.className = "simpletodo-title";
+		title.textContent = (this.queueData && this.queueData.name) || this.config.queueName || this.config.queueId;
+		header.appendChild(title);
+
+		if (this.config.allowRename !== false) {
+			const renameBtn = document.createElement("button");
+			renameBtn.className = "simpletodo-rename-btn";
+			renameBtn.innerHTML = '<i class="fas fa-pen"></i>';
+			renameBtn.title = "Rename list";
+			renameBtn.onclick = (e) => {
+				e.stopPropagation();
+				this.renameQueue();
+			};
+			header.appendChild(renameBtn);
+		}
+
 		wrapper.appendChild(header);
 
 		// Create items list
@@ -136,13 +166,6 @@ Module.register("MMM-SimpleTodo", {
 		}
 
 		wrapper.appendChild(itemsList);
-
-		// Create add button
-		const addButton = document.createElement("div");
-		addButton.className = "simpletodo-add-btn";
-		addButton.innerHTML = '<i class="fas fa-plus"></i> Add Task';
-		addButton.onclick = () => this.showAddForm();
-		wrapper.appendChild(addButton);
 
 		return wrapper;
 	},
@@ -175,23 +198,12 @@ Module.register("MMM-SimpleTodo", {
 		text.innerHTML = item.text;
 		content.appendChild(text);
 
-		// Deadline
-		if (this.config.showDeadlines && item.deadline) {
-			const deadline = document.createElement("div");
-			deadline.className = "simpletodo-deadline";
-			const deadlineDate = moment(item.deadline);
-			const isOverdue = deadlineDate.isBefore(moment()) && !item.checked;
+		const actions = document.createElement("div");
+		actions.className = "simpletodo-actions";
 
-			deadline.innerHTML = `<i class="far fa-calendar"></i> ${deadlineDate.format(this.config.dateFormat)}`;
-			if (isOverdue) {
-				deadline.classList.add("overdue");
-			}
-			content.appendChild(deadline);
-		}
+		const controls = document.createElement("div");
+		controls.className = "simpletodo-controls";
 
-		itemDiv.appendChild(content);
-
-		// Edit button
 		if (this.config.allowEdit) {
 			const editBtn = document.createElement("div");
 			editBtn.className = "simpletodo-edit-btn";
@@ -200,10 +212,9 @@ Module.register("MMM-SimpleTodo", {
 				e.stopPropagation();
 				this.showEditForm(item);
 			};
-			itemDiv.appendChild(editBtn);
+			controls.appendChild(editBtn);
 		}
 
-		// Delete button
 		const deleteBtn = document.createElement("div");
 		deleteBtn.className = "simpletodo-delete-btn";
 		deleteBtn.innerHTML = '<i class="fas fa-trash"></i>';
@@ -211,7 +222,26 @@ Module.register("MMM-SimpleTodo", {
 			e.stopPropagation();
 			this.deleteItem(item.id);
 		};
-		itemDiv.appendChild(deleteBtn);
+		controls.appendChild(deleteBtn);
+
+		actions.appendChild(controls);
+
+		// Deadline footnote
+		if (this.config.showDeadlines && item.deadline) {
+			const deadline = document.createElement("div");
+			deadline.className = "simpletodo-deadline";
+			const deadlineDate = moment(item.deadline);
+			const isOverdue = deadlineDate.isBefore(moment()) && !item.checked;
+
+			deadline.innerHTML = deadlineDate.format("MM/DD");
+			if (isOverdue) {
+				deadline.classList.add("overdue");
+			}
+			actions.appendChild(deadline);
+		}
+
+		itemDiv.appendChild(content);
+		itemDiv.appendChild(actions);
 
 		return itemDiv;
 	},
@@ -281,6 +311,22 @@ Module.register("MMM-SimpleTodo", {
 	},
 
 	/**
+	 * Rename the current queue/title
+	 */
+	renameQueue () {
+		const currentName = (this.queueData && this.queueData.name) || this.config.queueName || "";
+		const newName = prompt("Rename list:", currentName);
+		if (!newName || newName.trim() === "" || newName.trim() === currentName) {
+			return;
+		}
+
+		this.sendSocketNotification("RENAME_QUEUE", {
+			queueId: this.config.queueId,
+			name: newName.trim()
+		});
+	},
+
+	/**
 	 * Show add form dialog
 	 */
 	showAddForm () {
@@ -293,7 +339,7 @@ Module.register("MMM-SimpleTodo", {
 		let deadline = null;
 
 		if (addDeadline) {
-			const deadlineInput = prompt("Enter deadline (YYYY-MM-DD HH:MM or YYYY-MM-DD):");
+			const deadlineInput = prompt("Enter deadline (YYYY-MM-DD HH:MM, YYYY/MM/DD HH:MM, MM/DD HH:MM, MM/DD, YYYY-MM-DD, YYYY/MM/DD, or HH:MM):");
 			if (deadlineInput) {
 				deadline = this.parseDeadline(deadlineInput);
 			}
@@ -321,7 +367,7 @@ Module.register("MMM-SimpleTodo", {
 
 		if (updateDeadline) {
 			const deadlineInput = prompt(
-				"Enter deadline (YYYY-MM-DD HH:MM or YYYY-MM-DD), leave empty to remove:",
+				"Enter deadline (YYYY-MM-DD HH:MM, YYYY/MM/DD HH:MM, MM/DD HH:MM, MM/DD, YYYY-MM-DD, YYYY/MM/DD, or HH:MM), leave empty to remove:",
 				item.deadline ? moment(item.deadline).format("YYYY-MM-DD HH:mm") : ""
 			);
 
@@ -351,16 +397,54 @@ Module.register("MMM-SimpleTodo", {
 			return null;
 		}
 
-		// Try parsing with time
-		let parsed = moment(trimmed, "YYYY-MM-DD HH:mm", true);
-		if (parsed.isValid()) {
-			return parsed.toISOString();
+		const now = moment();
+
+		// Base patterns (hyphen) expanded to allow slash separators
+		const basePatterns = [
+			"YYYY-MM-DD HH:mm",
+			"YYYY-MM-DD hh:mm A",
+			"YYYY-MM-DD",
+			"MM-DD HH:mm",
+			"MM-DD hh:mm A",
+			"MM-DD"
+		];
+
+		const patterns = [];
+		basePatterns.forEach((pattern) => {
+			patterns.push(pattern);
+			if (pattern.includes("-")) {
+				patterns.push(pattern.replace(/-/g, "/"));
+			}
+		});
+
+		for (const pattern of patterns) {
+			const parsed = moment(trimmed, pattern, true);
+			if (parsed.isValid()) {
+				const includesYear = pattern.includes("YYYY");
+				if (!includesYear) {
+					parsed.year(now.year());
+					if (parsed.isBefore(now)) {
+						parsed.add(1, "year");
+					}
+				}
+
+				const hasTime = pattern.includes("HH") || pattern.includes("hh");
+				if (!hasTime) {
+					return parsed.endOf("day").toISOString();
+				}
+
+				return parsed.toISOString();
+			}
 		}
 
-		// Try parsing date only (set to end of day)
-		parsed = moment(trimmed, "YYYY-MM-DD", true);
-		if (parsed.isValid()) {
-			return parsed.endOf("day").toISOString();
+		// Time only formats use today's date (or tomorrow if time already passed)
+		const timeOnly = moment(trimmed, ["HH:mm", "hh:mm A"], true);
+		if (timeOnly.isValid()) {
+			timeOnly.year(now.year()).month(now.month()).date(now.date());
+			if (timeOnly.isBefore(now)) {
+				timeOnly.add(1, "day");
+			}
+			return timeOnly.toISOString();
 		}
 
 		return null;
