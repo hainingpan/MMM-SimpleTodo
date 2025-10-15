@@ -2,7 +2,22 @@
 
 A MagicMirror² module that provides an interactive, persistent todo list management system with multiple queues, deadline tracking, and calendar integration. Users can manage tasks entirely through the web interface without modifying source code or restarting the application.
 
-![MMM-SimpleTodo Screenshot](screenshot.png)
+## Preview
+
+The module displays as an attractive "sticker" component with:
+- A customizable title with inline edit button
+- Interactive add task button
+- List of tasks with checkboxes, deadlines, and action buttons (edit/delete)
+- Clean, modern styling that fits seamlessly with MagicMirror themes
+
+<!--
+Screenshot placeholder - To add your own screenshot:
+1. Create sample tasks with non-personal content
+2. Take a screenshot of your MagicMirror
+3. Save it as screenshot.png in the module root directory
+4. Uncomment the line below
+-->
+<!-- ![MMM-SimpleTodo Screenshot](screenshot.png) -->
 
 ## Features
 
