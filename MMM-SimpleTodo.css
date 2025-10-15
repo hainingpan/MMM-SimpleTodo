@@ -24,12 +24,27 @@
 	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.simpletodo-title {
+.simpletodo-title-container {
 	flex: 1;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.simpletodo-title {
 	font-size: 0.95rem;
 	font-weight: 500;
 	letter-spacing: 0.02em;
 	color: #f1f1f1;
+}
+
+.simpletodo-title.clickable {
+	cursor: pointer;
+	transition: color 0.2s ease;
+}
+
+.simpletodo-title.clickable:hover {
+	color: #89f5ee;
 }
 
 .simpletodo-add-inline {
@@ -66,12 +81,25 @@
 	border-radius: 50%;
 	cursor: pointer;
 	transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+	margin-left: auto;
 }
 
 .simpletodo-rename-btn:hover {
 	color: #f1f1f1;
 	border-color: rgba(255, 255, 255, 0.18);
 	background: rgba(255, 255, 255, 0.06);
+}
+
+.simpletodo-rename-input {
+	flex: 1;
+	min-width: 0;
+	height: 28px;
+}
+
+.simpletodo-rename-actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
 }
 
 .simpletodo-items {
@@ -212,8 +240,102 @@
 	background: rgba(255, 255, 255, 0.06);
 }
 
+.simpletodo-form {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 8px;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 6px;
+	background: rgba(255, 255, 255, 0.04);
+}
+
+.simpletodo-input {
+	width: 100%;
+	padding: 6px 8px;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 5px;
+	background: rgba(0, 0, 0, 0.35);
+	color: #f1f1f1;
+	font-size: 0.85rem;
+	transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.simpletodo-input:focus {
+	outline: none;
+	border-color: rgba(143, 247, 239, 0.4);
+	background: rgba(0, 0, 0, 0.45);
+}
+
+.simpletodo-form-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 6px;
+}
+
+.simpletodo-btn {
+	padding: 6px 10px;
+	border-radius: 4px;
+	border: 1px solid transparent;
+	font-size: 0.8rem;
+	cursor: pointer;
+	transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.simpletodo-btn.muted {
+	background: rgba(255, 255, 255, 0.06);
+	color: rgba(241, 241, 241, 0.7);
+	border-color: rgba(255, 255, 255, 0.08);
+}
+
+.simpletodo-btn.muted:hover {
+	background: rgba(255, 255, 255, 0.1);
+}
+
+.simpletodo-btn.primary {
+	background: rgba(143, 247, 239, 0.18);
+	color: #befefa;
+	border-color: rgba(143, 247, 239, 0.35);
+}
+
+.simpletodo-btn.primary:hover {
+	background: rgba(143, 247, 239, 0.3);
+	border-color: rgba(143, 247, 239, 0.5);
+}
+
+.simpletodo-btn.icon {
+	width: 26px;
+	height: 26px;
+	padding: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.simpletodo-item.editing {
+	border-color: rgba(143, 247, 239, 0.35);
+	background: rgba(255, 255, 255, 0.04);
+}
+
+.simpletodo-checkbox.placeholder {
+	cursor: default;
+	color: rgba(143, 247, 239, 0.4);
+}
+
+.simpletodo-edit-fields {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+
+.simpletodo-actions.editing {
+	align-items: flex-end;
+}
+
 .simpletodo-add-btn {
 	display: none;
+}
 
 @media (max-width: 1024px) {
 	.simpletodo-wrapper {
